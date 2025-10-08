@@ -1,0 +1,12 @@
+node_modules
+.sst
+.env
+*.log
+dist
+.DS_Store
+.idea
+.vscode
+*.swp
+*.swo
+.build
+

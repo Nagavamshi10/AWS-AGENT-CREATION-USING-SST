@@ -1,0 +1,81 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Weather API",
+    "version": "1.0.0",
+    "description": "API for weather operations"
+  },
+  "paths": {
+    "/getWeather": {
+      "post": {
+        "summary": "Get weather information",
+        "description": "Retrieves current weather information for a specified location including temperature, condition, humidity, and wind speed",
+        "operationId": "getWeather",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "location": {
+                    "type": "string",
+                    "description": "The location to get weather for (e.g., city name, coordinates)"
+                  }
+                },
+                "required": ["location"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response with weather information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "messageVersion": {
+                      "type": "string"
+                    },
+                    "response": {
+                      "type": "object",
+                      "properties": {
+                        "actionGroup": {
+                          "type": "string"
+                        },
+                        "function": {
+                          "type": "string"
+                        },
+                        "functionResponse": {
+                          "type": "object",
+                          "properties": {
+                            "responseBody": {
+                              "type": "object",
+                              "properties": {
+                                "TEXT": {
+                                  "type": "object",
+                                  "properties": {
+                                    "body": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

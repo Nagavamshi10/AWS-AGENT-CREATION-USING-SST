@@ -1,0 +1,89 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Notification API",
+    "version": "1.0.0",
+    "description": "API for notification operations"
+  },
+  "paths": {
+    "/sendNotification": {
+      "post": {
+        "summary": "Send notification",
+        "description": "Sends a notification to a recipient via email, SMS, or other channels",
+        "operationId": "sendNotification",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "recipient": {
+                    "type": "string",
+                    "description": "Recipient email address or phone number"
+                  },
+                  "message": {
+                    "type": "string",
+                    "description": "Notification message content"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Notification type (email, sms, push, etc.)"
+                  }
+                },
+                "required": ["recipient", "message"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response with notification status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "messageVersion": {
+                      "type": "string"
+                    },
+                    "response": {
+                      "type": "object",
+                      "properties": {
+                        "actionGroup": {
+                          "type": "string"
+                        },
+                        "apiPath": {
+                          "type": "string"
+                        },
+                        "httpMethod": {
+                          "type": "string"
+                        },
+                        "httpStatusCode": {
+                          "type": "integer"
+                        },
+                        "responseBody": {
+                          "type": "object",
+                          "properties": {
+                            "application/json": {
+                              "type": "object",
+                              "properties": {
+                                "body": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
